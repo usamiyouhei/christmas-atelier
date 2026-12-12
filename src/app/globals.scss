@@ -1,0 +1,55 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #091b23;
+  color: #e9dfcc;
+  font-family: Georgia, serif;
+}
+
+.container {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  text-align: center;
+
+  h1 {
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: 2px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+    color: #bda477;
+  }
+}
+
+.christmas-tree {
+  width: 100%;
+  max-width: 380px;
+}
+
+.decoration-button {
+  padding: 14px 32px;
+  background: transparent;
+  color: #d8bd86;
+  border: 1px solid #bda477;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.3s;
+
+  &:hover {
+    background: #bda477;
+    color: #091b23;
+  }
+}
