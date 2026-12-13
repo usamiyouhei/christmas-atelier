@@ -2,12 +2,15 @@
 
 import ChristmasTree from "@/components/ChristmasTree";
 import { useState } from "react";
+import { decorations } from "@/data/decorations";
 
 export default function Home() {
   const [count, setCount] = useState(0);
 
+  const maxDecorations = decorations.length;
+
   const addDecoration = () => {
-    setCount((prev) => Math.min(prev + 1, 10));
+    setCount((prev) => Math.min(prev + 1, maxDecorations));
   };
 
   const resetDecoration = () => {
@@ -22,11 +25,17 @@ export default function Home() {
       </header>
 
       <ChristmasTree count={count} />
-      <p>Decorations : {count} / 10</p>
+      <p>
+        Decorations : {count} / {maxDecorations}
+      </p>
 
       <p>Let&apos;s decorate your Christmas tree.</p>
 
-      <button className="decoration-button" onClick={addDecoration}>
+      <button
+        className="decoration-button"
+        onClick={addDecoration}
+        disabled={count >= maxDecorations}
+      >
         Add Decoration
       </button>
 
