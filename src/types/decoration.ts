@@ -1,24 +1,32 @@
-export type Ornament = {
+type BaseDecoration = {
   id: number;
+  color: string;
+};
+
+type PositionedDecoration = BaseDecoration & {
+  x: number;
+  y: number;
+};
+
+export type Ornament = PositionedDecoration & {
   type: "ornament";
-  x: number;
-  y: number;
-  color: string;
 };
 
-export type Light = {
-  id: number;
+export type Light = PositionedDecoration & {
   type: "light";
-  x: number;
-  y: number;
-  color: string;
 };
 
-export type Ribbon = {
-  id: number;
+export type Bell = PositionedDecoration & {
+  type: "bell";
+};
+
+export type Gift = PositionedDecoration & {
+  type: "gift";
+};
+
+export type Ribbon = BaseDecoration & {
   type: "ribbon";
   path: string;
-  color: string;
 };
 
-export type Decoration = Ornament | Light | Ribbon;
+export type Decoration = Ornament | Light | Bell | Gift | Ribbon;
