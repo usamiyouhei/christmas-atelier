@@ -114,3 +114,56 @@ body {
     opacity: 1;
   }
 }
+.countdown {
+  text-align: center;
+
+  span {
+    font-size: 48px;
+    font-weight: 300;
+    color: #d8bd86;
+  }
+
+  p {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+}
+
+.decoration-status {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 320px;
+  font-size: 13px;
+  color: #d8bd86;
+}
+
+.progress-bar {
+  width: 100%;
+  max-width: 320px;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #d8bd86;
+  transition: width 0.5s ease;
+}
+
+.message {
+  color: #d8bd86;
+  font-size: 14px;
+  letter-spacing: 1px;
+  animation: ribbon-in 1s ease-out;
+}
+
+.current-date {
+  font-size: 11px;
+  opacity: 0.4;
+  letter-spacing: 2px;
+}
