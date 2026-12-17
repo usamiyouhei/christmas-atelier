@@ -1,134 +1,67 @@
-// import type { Decoration } from "@/types/decoration";
-
-// export const decorations: Decoration[] = [
-//   {
-//     id: 1,
-//     type: "ornament",
-//     x: 160,
-//     y: 77,
-//     color: "#d9b66d",
-//   },
-//   {
-//     id: 2,
-//     type: "ornament",
-//     x: 137,
-//     y: 121,
-//     color: "#b73d4e",
-//   },
-//   {
-//     id: 3,
-//     type: "light",
-//     x: 185,
-//     y: 137,
-//     color: "#fff1ad",
-//   },
-//   {
-//     id: 4,
-//     type: "ornament",
-//     x: 117,
-//     y: 169,
-//     color: "#d4d9df",
-//   },
-//   {
-//     id: 5,
-//     type: "ribbon",
-//     path: "M125 132 Q160 155 198 151",
-//     color: "#c6a36b",
-//   },
-//   {
-//     id: 6,
-//     type: "light",
-//     x: 209,
-//     y: 185,
-//     color: "#fff1ad",
-//   },
-//   {
-//     id: 7,
-//     type: "ornament",
-//     x: 94,
-//     y: 227,
-//     color: "#b73d4e",
-//   },
-//   {
-//     id: 8,
-//     type: "light",
-//     x: 143,
-//     y: 237,
-//     color: "#fff1ad",
-//   },
-//   {
-//     id: 9,
-//     type: "ornament",
-//     x: 190,
-//     y: 222,
-//     color: "#d9b66d",
-//   },
-//   {
-//     id: 10,
-//     type: "ornament",
-//     x: 229,
-//     y: 238,
-//     color: "#d4d9df",
-//   },
-// ];
 import type { Decoration } from "@/types/decoration";
 
-const colors = ["#d9b66d", "#b73d4e", "#d4d9df"];
+const GOLD = "#d9b66d";
+const RED = "#b73d4e";
+const SILVER = "#d4d9df";
+const LIGHT = "#fff1ad";
 
-const rows = [
-  { y: 75, count: 3, width: 28 },
-  { y: 99, count: 5, width: 48 },
-  { y: 122, count: 7, width: 70 },
-  { y: 145, count: 9, width: 88 },
-  { y: 168, count: 10, width: 110 },
-  { y: 191, count: 11, width: 138 },
-  { y: 214, count: 13, width: 148 },
-  { y: 237, count: 14, width: 174 },
-];
+// 不規則な斜め方向のリボンを生成
+function createRibbon(id: number, x1: number, x2: number, y: number): string {
+  const seed = ((id * 9301 + 49297) % 233280) / 233280;
+  const tilt = seed < 0.5 ? -9 : 9;
+  const centerX = (x1 + x2) / 2;
 
-const positions = rows.flatMap((row) =>
-  Array.from({ length: row.count }, (_, index) => ({
-    x: 160 - row.width / 2 + (row.width * index) / (row.count - 1),
-    y: row.y,
-  })),
-);
+  return `
+    M ${x1} ${y + tilt}
+    Q ${centerX} ${y + 18}
+      ${x2} ${y - tilt}
+  `;
+}
 
-const ribbons: Record<number, string> = {
-  17: "M137 99 Q160 111 183 99",
-  35: "M117 156 Q160 179 203 156",
-  53: "M91 219 Q160 245 229 219",
-};
+export const decorations: Decoration[] = [
+  { id: 1, type: "ornament", x: 160, y: 76, color: GOLD },
+  { id: 2, type: "light", x: 145, y: 100, color: LIGHT },
+  { id: 3, type: "ornament", x: 180, y: 118, color: RED },
 
-export const decorations: Decoration[] = Array.from(
-  { length: positions.length },
-  (_, index): Decoration => {
-    const id = index + 1;
-
-    const position = positions[(index * 29) % positions.length];
-
-    if (ribbons[index]) {
-      return {
-        id,
-        type: "ribbon",
-        path: ribbons[index],
-        color: "#c6a36b",
-      };
-    }
-
-    if (index % 3 === 0) {
-      return {
-        id,
-        type: "ornament",
-        ...position,
-        color: colors[Math.floor(index / 3) % colors.length],
-      };
-    }
-
-    return {
-      id,
-      type: "light",
-      ...position,
-      color: "#fff1ad",
-    };
+  {
+    id: 4,
+    type: "ribbon",
+    path: createRibbon(4, 130, 190, 121),
+    color: GOLD,
   },
-);
+
+  { id: 5, type: "bell", x: 129, y: 140, color: GOLD },
+  { id: 6, type: "light", x: 193, y: 150, color: LIGHT },
+  { id: 7, type: "ornament", x: 150, y: 168, color: SILVER },
+  { id: 8, type: "gift", x: 104, y: 263, color: RED },
+  { id: 9, type: "light", x: 115, y: 181, color: LIGHT },
+
+  {
+    id: 10,
+    type: "ribbon",
+    path: createRibbon(10, 115, 205, 175),
+    color: GOLD,
+  },
+
+  { id: 11, type: "ornament", x: 191, y: 187, color: GOLD },
+  { id: 12, type: "light", x: 161, y: 140, color: LIGHT },
+  { id: 13, type: "bell", x: 102, y: 220, color: GOLD },
+  { id: 14, type: "ornament", x: 144, y: 214, color: RED },
+  { id: 15, type: "light", x: 205, y: 221, color: LIGHT },
+  { id: 16, type: "gift", x: 191, y: 270, color: GOLD },
+  { id: 17, type: "ornament", x: 222, y: 239, color: SILVER },
+
+  {
+    id: 18,
+    type: "ribbon",
+    path: createRibbon(18, 94, 222, 225),
+    color: GOLD,
+  },
+
+  { id: 19, type: "light", x: 118, y: 244, color: LIGHT },
+  { id: 20, type: "bell", x: 175, y: 235, color: GOLD },
+  { id: 21, type: "ornament", x: 160, y: 196, color: GOLD },
+  { id: 22, type: "light", x: 235, y: 242, color: LIGHT },
+  { id: 23, type: "gift", x: 137, y: 278, color: "#326b59" },
+  { id: 24, type: "ornament", x: 197, y: 244, color: RED },
+];
