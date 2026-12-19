@@ -167,3 +167,132 @@ body {
   opacity: 0.4;
   letter-spacing: 2px;
 }
+// メイン画面
+.container {
+  position: relative;
+  z-index: 1;
+  gap: 16px;
+}
+
+// ツリーのサイズ変更
+.christmas-tree {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  overflow: visible;
+}
+
+// 雪の描画領域
+.snowfall {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  display: block;
+  background: #ffffff;
+  border-radius: 50%;
+  opacity: 0.65;
+
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+// ベル・プレゼント
+.bell,
+.gift {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ornament-in 0.6s ease-out;
+}
+
+// 頂上の星
+.christmas-star {
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation:
+    star-in 1.5s ease-out,
+    star-glow 3s ease-in-out 1.5s infinite alternate;
+}
+
+// 電飾
+.light {
+  animation: light-glow 3s ease-in-out infinite alternate;
+
+  &:nth-child(2n) {
+    animation-delay: 0.8s;
+  }
+
+  &:nth-child(3n) {
+    animation-delay: 1.5s;
+  }
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(20px, 50vh, 0);
+  }
+
+  100% {
+    transform: translate3d(-20px, 105vh, 0);
+  }
+}
+
+@keyframes star-in {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes star-glow {
+  from {
+    filter: drop-shadow(0 0 4px #d9b66d);
+  }
+
+  to {
+    filter: drop-shadow(0 0 16px #f8d78a);
+  }
+}
+
+// スマートフォン対応
+@media (max-width: 480px) {
+  .container {
+    padding: 24px 16px;
+    gap: 16px;
+  }
+
+  .christmas-tree {
+    max-width: 360px;
+  }
+}
+
+// アニメーションを控える端末設定への対応
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .ornament,
+  .light,
+  .ribbon,
+  .bell,
+  .gift,
+  .christmas-star {
+    animation: none;
+  }
+}
