@@ -110,7 +110,15 @@ export default function Home() {
       setCelebrating(true);
     }
   };
+  // 装飾のリセット
+  const resetDecorations = () => {
+    const confirmed = window.confirm("Reset all decorations and start again?");
 
+    if (!confirmed) return;
+
+    setProgress(0);
+    setCelebrating(false);
+  };
   return (
     <>
       <Snowfall />
@@ -180,6 +188,15 @@ export default function Home() {
         )}
 
         <p className="current-date">{today}</p>
+
+        <button
+          type="button"
+          className="reset-button"
+          onClick={resetDecorations}
+          disabled={progress === null || progress === 0}
+        >
+          Reset Decorations
+        </button>
       </main>
     </>
   );
