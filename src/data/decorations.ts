@@ -1,9 +1,9 @@
 import type { Decoration } from "@/types/decoration";
 
-const GOLD = "#d9b66d";
-const RED = "#b73d4e";
-const SILVER = "#d4d9df";
-const LIGHT = "#fff1ad";
+const GOLD = "#d5b477";
+const RED = "#9b3947";
+const SILVER = "#c4cdd3";
+const LIGHT = "#fff2bc";
 
 // 不規則な斜め方向のリボンを生成
 function createRibbon(id: number, x1: number, x2: number, y: number): string {
