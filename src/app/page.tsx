@@ -4,16 +4,21 @@ import { useEffect, useState } from "react";
 
 import ChristmasTree from "@/components/ChristmasTree";
 import Snowfall from "@/components/Snowfall";
+import Celebration from "@/components/Celebration";
+
 import { decorations } from "@/data/decorations";
 import { getLocalDate, getDateStatus } from "@/utils/date";
 
 const STORAGE_KEY = "christmas-atelier-2026-v2";
-
 const TOTAL_COUNT = decorations.length + 1;
 
 export default function Home() {
   const [progress, setProgress] = useState<number | null>(null);
+
   const [today, setToday] = useState("");
+
+  // 完成演出の状態
+  const [celebrating, setCelebrating] = useState(false);
 
   // 日付の取得・更新
   useEffect(() => {
@@ -61,9 +66,19 @@ export default function Home() {
     }
   }, [progress]);
 
+  // 5秒後に完成演出を終了
+  useEffect(() => {
+    if (!celebrating) return;
+
+    const timer = window.setTimeout(() => {
+      setCelebrating(false);
+    }, 5000);
+
+    return () => window.clearTimeout(timer);
+  }, [celebrating]);
+
   const status = today ? getDateStatus(today) : null;
 
-  // 24個の通常装飾 + 25日の星
   const availableLimit =
     Math.min(status?.availableLimit ?? 0, decorations.length) +
     (status?.isChristmas ? 1 : 0);
@@ -74,6 +89,7 @@ export default function Home() {
 
   const showStar = Boolean(status?.isChristmas) && count === TOTAL_COUNT;
 
+  // 装飾の追加
   const addDecoration = () => {
     const currentStatus = getDateStatus(getLocalDate());
 
@@ -81,18 +97,25 @@ export default function Home() {
       Math.min(currentStatus.availableLimit, decorations.length) +
       (currentStatus.isChristmas ? 1 : 0);
 
-    setProgress((prev) => {
-      if (prev === null) return prev;
+    if (progress === null || progress >= currentLimit) {
+      return;
+    }
 
-      return prev < currentLimit ? prev + 1 : prev;
-    });
+    const nextCount = progress + 1;
+
+    setProgress(nextCount);
+
+    // 最後の星を追加した瞬間だけ演出開始
+    if (nextCount === TOTAL_COUNT && currentStatus.isChristmas) {
+      setCelebrating(true);
+    }
   };
 
   return (
     <>
       <Snowfall />
 
-      <main className="container">
+      <main className={`container ${celebrating ? "is-celebrating" : ""}`}>
         <header>
           <p className="subtitle">Christmas 2026</p>
           <h1>Christmas Atelier</h1>
@@ -100,18 +123,25 @@ export default function Home() {
 
         <div className="countdown">
           <span>{status?.daysUntilChristmas ?? "--"}</span>
+
           <p>Days until Christmas</p>
         </div>
 
-        <ChristmasTree
-          count={Math.min(count, decorations.length)}
-          showStar={showStar}
-        />
+        {/* ツリーと完成演出 */}
+        <div className="tree-stage">
+          <ChristmasTree
+            count={Math.min(count, decorations.length)}
+            showStar={showStar}
+          />
+
+          {celebrating && <Celebration />}
+        </div>
 
         <div className="decoration-status">
           <p>
             Decorations: {count} / {TOTAL_COUNT}
           </p>
+
           <p>Available: {remaining}</p>
         </div>
 
@@ -137,7 +167,10 @@ export default function Home() {
         </button>
 
         {status && progress !== null && (
-          <p className="message">
+          <p
+            className={`message ${showStar ? "christmas-message" : ""}`}
+            aria-live="polite"
+          >
             {showStar
               ? "Merry Christmas and Happy Holidays!"
               : remaining === 0
