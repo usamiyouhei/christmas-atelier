@@ -446,3 +446,176 @@ body {
     font-size: 10px;
   }
 }
+// ========================================
+// Christmas Celebration
+// ========================================
+
+// ツリーと光の粒子の描画領域
+.tree-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 520px;
+}
+
+// 通常時の星
+.christmas-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star-glow 3s ease-in-out infinite alternate;
+}
+
+// 完成時の演出
+.is-celebrating {
+  // 星がゆっくり出現する
+  .christmas-star {
+    animation:
+      christmas-star-in 1.8s ease-out both,
+      star-glow 3s ease-in-out 1.8s infinite alternate;
+  }
+
+  // 電飾が一斉に点灯する
+  .light {
+    animation: christmas-light-up 2.5s ease-out both !important;
+  }
+
+  // 完成メッセージ
+  .christmas-message {
+    animation: christmas-message-in 2s ease-out 1s both;
+  }
+
+  // ボタンの発光
+  .decoration-button {
+    animation: christmas-button-glow 2s ease-out both;
+  }
+}
+
+// 金色の光の粒子
+.celebration-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.celebration-particle {
+  position: absolute;
+  bottom: 10%;
+  border-radius: 50%;
+  background: #ffe5a3;
+
+  box-shadow:
+    0 0 6px #f8d78a,
+    0 0 12px rgba(213, 180, 119, 0.6);
+
+  opacity: 0;
+
+  animation-name: christmas-particle-rise;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+// 星の出現
+@keyframes christmas-star-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// 電飾の一斉点灯
+@keyframes christmas-light-up {
+  0% {
+    opacity: 0.15;
+  }
+
+  65%,
+  100% {
+    opacity: 1;
+  }
+}
+
+// 金色の粒子が舞い上がる
+@keyframes christmas-particle-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.4);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+
+    transform: translate3d(
+        var(--drift),
+        calc(-1 * clamp(240px, 75vw, 500px)),
+        0
+      )
+      scale(0.2);
+  }
+}
+
+// 完成メッセージの出現
+@keyframes christmas-message-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ボタンの発光
+@keyframes christmas-button-glow {
+  0% {
+    box-shadow: 0 0 0 transparent;
+  }
+
+  50% {
+    box-shadow: 0 0 25px rgba(213, 180, 119, 0.35);
+  }
+
+  100% {
+    box-shadow: 0 0 0 transparent;
+  }
+}
+
+// 完成メッセージのデザイン
+.christmas-message {
+  color: #f5e4bd;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+// アニメーションを控える端末設定への対応
+@media (prefers-reduced-motion: reduce) {
+  .is-celebrating {
+    .christmas-star,
+    .light,
+    .christmas-message,
+    .decoration-button {
+      animation: none !important;
+    }
+  }
+
+  .christmas-star {
+    animation: none;
+  }
+
+  .celebration-particles {
+    display: none;
+  }
+}
